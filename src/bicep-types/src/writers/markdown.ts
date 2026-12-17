@@ -131,6 +131,13 @@ export function writeMarkdown(types: BicepType[], fileHeading?: string) {
 
     const type = types[typeReference.index];
     switch (type.type) {
+      case TypeBaseKind.UnionType: {
+        for (const element of (type as UnionType).elements) {
+          processTypeLinks(element, false);
+        }
+
+        return;
+      }
       case TypeBaseKind.ArrayType: {
         const arrayType = type as ArrayType;
         processTypeLinks(arrayType.itemType, false);
