@@ -15,6 +15,18 @@ const record = (process.env['BASELINE_RECORD']?.toLowerCase() === 'true');
 const baselinesDir = path.resolve(`${__dirname}/baselines`);
 
 describe('types tests', () => {
+  it('documents objects referenced only through nullable dictionary values', () => {
+    const factory = new TypeFactory();
+    const identity = factory.addObjectType('UserAssignedIdentity', {});
+    const value = factory.addUnionType([identity, factory.addNullType()]);
+    const identities = factory.addObjectType('Identities', {}, value);
+    factory.addResourceFunctionType('listIdentities', 'Test/accounts', '2024-01-01', identities);
+
+    const markdown = writeMarkdown(factory.types);
+    expect(markdown).toContain('[UserAssignedIdentity](#userassignedidentity) | null');
+    expect(markdown.match(/^## UserAssignedIdentity$/gm)).toHaveLength(1);
+  });
+
   it('should generated expected json & markdown', async () => {
     const factory = new TypeFactory();
 
