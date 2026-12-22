@@ -53,6 +53,8 @@ export function writeMarkdown(types: BicepType[], fileHeading?: string) {
         return getArrayTypeName(types, (type as ArrayType));
       case TypeBaseKind.ResourceType:
         return (type as ResourceType).name;
+      case TypeBaseKind.ResourceParentType:
+        return `resource (${type.resourceType})`;
       case TypeBaseKind.ResourceFunctionType: {
         const functionType = type as ResourceFunctionType;
         return `${functionType.name} (${functionType.resourceType}@${functionType.apiVersion})`;

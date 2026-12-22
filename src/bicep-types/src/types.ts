@@ -126,6 +126,7 @@ export enum TypeBaseKind {
   ObjectType = 'ObjectType',
   ArrayType = 'ArrayType',
   ResourceType = 'ResourceType',
+  ResourceParentType = 'ResourceParentType',
   UnionType = 'UnionType',
   StringLiteralType = 'StringLiteralType',
   DiscriminatedObjectType = 'DiscriminatedObjectType',
@@ -173,6 +174,13 @@ export type ResourceType = TypeBase<TypeBaseKind.ResourceType, {
   functions?: Record<string, ResourceTypeFunction>;
   readableScopes: ScopeType;
   writableScopes: ScopeType;
+}>
+
+export type ResourceParentType = TypeBase<TypeBaseKind.ResourceParentType, {
+  /** Expected parent resource type, without an API version. */
+  resourceType: string;
+  /** Wire target property -> required parent identifier property. */
+  identifierBindings: Record<string, string>;
 }>
 
 export type ResourceFunctionType = TypeBase<TypeBaseKind.ResourceFunctionType, {
@@ -257,6 +265,7 @@ export type BicepType = BuiltInType |
   NullType |
   AnyType |
   ResourceType |
+  ResourceParentType |
   ResourceFunctionType |
   ObjectType |
   DiscriminatedObjectType |
@@ -385,6 +394,20 @@ export class TypeFactory {
     };
 
     return this.addType(resource);
+  }
+
+  public addResourceParentType(resourceType: string, identifierBindings: Record<string, string>): TypeReference {
+    if (!resourceType.trim() || resourceType.includes('@') || resourceType.split('/').some(segment => !segment.trim())) {
+      throw new Error('Expected a parent resource type without an API version.');
+    }
+    if (!Object.keys(identifierBindings).length || Object.entries(identifierBindings).some(([target, source]) => !target.trim() || !source.trim())) {
+      throw new Error('At least one wire-target to parent-identifier binding is required.');
+    }
+    return this.addType({
+      type: TypeBaseKind.ResourceParentType,
+      resourceType,
+      identifierBindings: { ...identifierBindings },
+    });
   }
 
   public addUnscopedResourceType(

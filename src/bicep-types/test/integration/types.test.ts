@@ -15,6 +15,23 @@ const record = (process.env['BASELINE_RECORD']?.toLowerCase() === 'true');
 const baselinesDir = path.resolve(`${__dirname}/baselines`);
 
 describe('types tests', () => {
+  it('generates native parent types consumed by the C# baseline loader', async () => {
+    const factory = new TypeFactory();
+    const parent = factory.addResourceParentType('Example/parents', { parentKey: 'key' });
+    const body = factory.addObjectType('ChildBody', {
+      key: {
+        type: factory.addStringType(),
+        flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier,
+      },
+      parent: {
+        type: parent,
+        flags: ObjectTypePropertyFlags.Required | ObjectTypePropertyFlags.Identifier | ObjectTypePropertyFlags.WriteOnly | ObjectTypePropertyFlags.DeployTimeConstant,
+      },
+    });
+    factory.addUnscopedResourceType('Example/parents/children@v1', body);
+    await verifyBaselines(factory, 'native', 'native-parent');
+  });
+
   it('documents objects referenced only through nullable dictionary values', () => {
     const factory = new TypeFactory();
     const identity = factory.addObjectType('UserAssignedIdentity', {});

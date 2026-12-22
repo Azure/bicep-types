@@ -2,6 +2,41 @@
 
 This repo exposes a set of tools for generating Bicep types and type indices, for consumption by the Bicep compiler.
 
+## Resource-specific parent relationships
+
+The C# `ResourceParentType` and TypeScript
+`TypeFactory.addResourceParentType(resourceType, identifierBindings)` share this
+serialized type-array entry:
+
+```json
+{
+  "$type": "ResourceParentType",
+  "resourceType": "Example/parents",
+  "identifierBindings": { "parentKey": "key" }
+}
+```
+
+Reference this entry from the resource-specific body's `parent` property using
+the normal `{ "type": { "$ref": "#/N" }, "flags": 29 }` property format.
+`29 = Required | WriteOnly | DeployTimeConstant | Identifier`; omit `Required`
+(28) for a relationship that preserves unparented legacy authoring. Do not add
+the property to a shared entity body.
+
+`resourceType` excludes the API version. Bindings map top-level compiler-owned
+wire targets to required readable scalar parent identifiers. A supporting
+compiler validates the relationship and projects the parent's declared
+identifying expressions into the ordinary flat provider property bag.
+
+This is a new discriminator, not an optional field on an old type. Unsupported
+C# readers reject it during deserialization. CLI behavior must also be tested:
+some compiler versions may turn type-loading failures into warnings, so this
+contract alone is not a universal minimum-tool-version gate.
+
+`addResourceType` retains this revision's upstream signature
+`(name, body, readableScopes, writableScopes, functions?)`. Consumers of the older
+`(name, scopeType, readOnlyScopes, body, flags)` signature need their existing
+scope-normalization adapter; this feature does not change scope serialization.
+
 ## See also
 
 - [Bicep Overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview)

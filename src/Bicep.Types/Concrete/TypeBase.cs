@@ -12,6 +12,7 @@ namespace Azure.Bicep.Types.Concrete;
 [JsonDerivedType(typeof(ResourceFunctionType), typeDiscriminator: nameof(ResourceFunctionType))]
 [JsonDerivedType(typeof(NamespaceFunctionType), typeDiscriminator: nameof(NamespaceFunctionType))]
 [JsonDerivedType(typeof(ResourceType), typeDiscriminator: nameof(ResourceType))]
+[JsonDerivedType(typeof(ResourceParentType), typeDiscriminator: nameof(ResourceParentType))]
 [JsonDerivedType(typeof(StringLiteralType), typeDiscriminator: nameof(StringLiteralType))]
 [JsonDerivedType(typeof(UnionType), typeDiscriminator: nameof(UnionType))]
 [JsonDerivedType(typeof(AnyType), typeDiscriminator: nameof(AnyType))]

@@ -17,6 +17,7 @@ namespace Azure.Bicep.Types.Serialization;
 [JsonSerializable(typeof(ResourceFunctionType))]
 [JsonSerializable(typeof(NamespaceFunctionType))]
 [JsonSerializable(typeof(ResourceType))]
+[JsonSerializable(typeof(ResourceParentType))]
 [JsonSerializable(typeof(StringLiteralType))]
 [JsonSerializable(typeof(UnionType))]
 [JsonSerializable(typeof(AnyType))]

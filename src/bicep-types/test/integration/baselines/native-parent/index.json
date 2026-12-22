@@ -1,0 +1,9 @@
+{
+  "resources": {
+    "Example/parents/children@v1": {
+      "$ref": "native/types.json#/3"
+    }
+  },
+  "resourceFunctions": {},
+  "namespaceFunctions": []
+}

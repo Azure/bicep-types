@@ -1,0 +1,39 @@
+[
+  {
+    "$type": "ResourceParentType",
+    "resourceType": "Example/parents",
+    "identifierBindings": {
+      "parentKey": "key"
+    }
+  },
+  {
+    "$type": "StringType"
+  },
+  {
+    "$type": "ObjectType",
+    "name": "ChildBody",
+    "properties": {
+      "key": {
+        "type": {
+          "$ref": "#/1"
+        },
+        "flags": 17
+      },
+      "parent": {
+        "type": {
+          "$ref": "#/0"
+        },
+        "flags": 29
+      }
+    }
+  },
+  {
+    "$type": "ResourceType",
+    "name": "Example/parents/children@v1",
+    "body": {
+      "$ref": "#/2"
+    },
+    "readableScopes": 31,
+    "writableScopes": 31
+  }
+]
